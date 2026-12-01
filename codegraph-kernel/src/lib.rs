@@ -61,6 +61,7 @@ mod erlang;
 mod objc;
 mod pascal;
 mod cobol;
+mod cfscript;
 
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
@@ -283,6 +284,7 @@ pub fn extract_file(
         "objc" => objc::extract(&file_path, &content),
         "pascal" => pascal::extract(&file_path, &content, source_as_written.as_deref()),
         "cobol" => cobol::extract(&file_path, &content),
+        "cfscript" | "cfquery" => cfscript::extract(&file_path, &content, &language),
         _ => tsjs::extract(&file_path, &content, &language),
     }))
     .map_err(Error::from_reason)?;

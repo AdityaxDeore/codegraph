@@ -77,7 +77,7 @@ extern "C" {
 
 /// Languages this kernel binary can extract (reported by contractInfo;
 /// TS-side routing policy decides what actually routes).
-pub const LANGUAGES: [&str; 29] = [
+pub const LANGUAGES: [&str; 31] = [
     "typescript", "tsx", "javascript", "jsx", "java", "python", "go", "c", "cpp", "rust",
     "csharp", "ruby", "php", "swift", "kotlin", "r", "lua", "luau", "scala", "dart",
     "nix",
@@ -89,6 +89,8 @@ pub const LANGUAGES: [&str; 29] = [
     "objc",
     "pascal",
     "cobol",
+    "cfscript",
+    "cfquery",
 ];
 
 pub fn grammar_for(language: &str) -> Option<Language> {
@@ -193,6 +195,8 @@ pub fn grammar_for(language: &str) -> Option<Language> {
         "cobol" => {
             Some(unsafe { tree_sitter_language::LanguageFn::from_raw(tree_sitter_COBOL) }.into())
         }
+        "cfscript" => Some(tree_sitter_cfml::LANGUAGE_CFSCRIPT.into()),
+        "cfquery" => Some(tree_sitter_cfml::LANGUAGE_CFQUERY.into()),
         _ => None,
     }
 }

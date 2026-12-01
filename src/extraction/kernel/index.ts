@@ -197,6 +197,17 @@ const DEFAULT_ROUTED: ReadonlySet<Language> = new Set<Language>([
   // cobol-unit-test, COBOL-Roguelike, cobol-programming-course). It joins
   // this set once the kernel extracts trees with errors itself, or the
   // native parse of a deferring file stops early enough to cost less.
+  // Rust-port milestone 1 (2026-12-01): the parts of a CFML file the CFML
+  // extractor hands a grammar (a bare-script file, `<cfscript>` bodies and tag
+  // expressions as cfscript, `<cfquery>` bodies as cfquery) reach the kernel
+  // through extractWithGrammar. Engine-path parity swept 0-diff on fw1 /
+  // coldbox-platform / Preside-CMS / cfwheels / farcrycore (5,887 CFML files)
+  // + full-init dump-diffs byte-identical; the native grammars are crate
+  // tree-sitter-cfml =0.26.30, every table identical to the shipped wasm.
+  // Part error incidence 0-3.9% both-arm (a deferral JUMP is the bug signal);
+  // extraction 1.17x-2.01x the reference's speed on those five and Lucee.
+  'cfscript',
+  'cfquery',
 ]);
 
 /**

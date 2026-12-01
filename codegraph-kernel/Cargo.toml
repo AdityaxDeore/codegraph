@@ -74,6 +74,14 @@ tree-sitter-erlang = "=0.19.0"
 # The wasm rebuilt from it is table-identical to the shipped one (pascal
 # checklist §Grammar). ABI 14. Bump crate + wasm together.
 tree-sitter-pascal = "=0.10.2"
+# cfscript + cfquery: the shipped wasm files are the docs/*.wasm blobs of
+# cfmleditor/tree-sitter-cfml tag v0.26.29, which crates.io does not carry;
+# 0.26.30 changes no grammar file, and its tarball's cfscript/cfquery parser.c,
+# scanner.c, tag.h and common/*.h are git-blob-identical to v0.26.29 (parser.c
+# 5b1b2548… / bb550c3e… — cfml checklist §Grammar provenance). Every table of
+# the two native grammars matches the wasm's. Only LANGUAGE_CFSCRIPT and
+# LANGUAGE_CFQUERY are used. Bump crate + wasm together.
+tree-sitter-cfml = "=0.26.30"
 
 # tree-sitter-language: the version-agnostic LanguageFn shim for the vendored
 # grammar C (kotlin, lua, scala, dart, swift — see build.rs).
