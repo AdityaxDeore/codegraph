@@ -44,6 +44,8 @@ const GRAMMAR_LANGUAGES: Language[] = ['typescript', 'tsx', 'javascript', 'java'
   'solidity',
   'erlang',
   'objc',
+  'cfscript',
+  'cfquery',
 ];
 
 describe.skipIf(!kernelBuilt)('kernel↔wasm grammar parity', () => {

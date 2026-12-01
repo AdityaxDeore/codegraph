@@ -57,6 +57,7 @@ dependencies = [
  "tree-sitter-arkts",
  "tree-sitter-c",
  "tree-sitter-c-sharp",
+ "tree-sitter-cfml",
  "tree-sitter-cpp",
  "tree-sitter-erlang",
  "tree-sitter-go",
@@ -520,6 +521,16 @@ name = "tree-sitter-c-sharp"
 version = "0.23.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1aac67f1ad71de1d6d39708d34811081c26dfa495658de6c14c34200849357c"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-cfml"
+version = "0.26.30"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73c959e3728a4da88bff330340990ee2dbd9864901422760f7abfc4c93be6a95"
 dependencies = [
  "cc",
  "tree-sitter-language",

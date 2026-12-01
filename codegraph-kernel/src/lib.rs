@@ -59,6 +59,7 @@ mod terraform;
 mod solidity;
 mod erlang;
 mod objc;
+mod cfscript;
 
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
@@ -274,6 +275,7 @@ pub fn extract_file(
         "solidity" => solidity::extract(&file_path, &content),
         "erlang" => erlang::extract(&file_path, &content),
         "objc" => objc::extract(&file_path, &content),
+        "cfscript" | "cfquery" => cfscript::extract(&file_path, &content, &language),
         _ => tsjs::extract(&file_path, &content, &language),
     }))
     .map_err(Error::from_reason)?;

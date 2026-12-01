@@ -20,6 +20,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - ArkTS now parses in the native Rust engine, so indexing HarmonyOS and OpenHarmony projects is faster.
 - Solidity now parses in the native Rust engine, so indexing Solidity projects is faster.
 - Erlang now parses in the native Rust engine, so indexing Erlang projects is faster.
+- The script and query parts of ColdFusion (CFML) files now parse in the native Rust engine, so indexing ColdFusion projects is faster.
 
 ### Fixes
 

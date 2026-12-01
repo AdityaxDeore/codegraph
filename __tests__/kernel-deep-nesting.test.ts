@@ -63,6 +63,8 @@ const CANDIDATES: Language[] = [
   'solidity',
   'erlang',
   'objc',
+  'cfscript',
+  'cfquery',
 ];
 
 /**
@@ -82,6 +84,8 @@ const EXT: Record<string, string> = {
   solidity: 'sol',
   erlang: 'erl',
   objc: 'm',
+  cfscript: 'cfs',
+  cfquery: 'sql',
 };
 
 /** A function `f` whose body is a `depth`-deep parenthesized expression. */
@@ -137,6 +141,11 @@ function deepParens(language: Language, depth: number): string {
       return `-module(deep).\nf() -> ${open}1${close}.\n`;
     case 'objc':
       return `int f(void) { return ${open}1${close}; }\n`;
+    case 'cfscript':
+      return `function f() { return ${open}1${close}; }\n`;
+    case 'cfquery':
+      // A `<cfquery>` body declares nothing: its `f` is the call it reads.
+      return `SELECT #f(${open}1${close})# FROM t\n`;
     default:
       throw new Error(`no deep fixture for ${language}`);
   }
@@ -202,7 +211,8 @@ describe.skipIf(!kernelBuilt || process.env.CODEGRAPH_KERNEL === '0')('kernel de
       // just the file node — the same shape main's wasm-only path produces
       // (verified with CODEGRAPH_KERNEL=0). Pre-existing and out of scope
       // here; what this test pins for R is that the process survives.
-      if (!fn && language !== 'r') failures.push(`${language}: no function node 'f' (nodes=${result.nodes.map((n) => `${n.kind}:${n.name}`).join(',')})`);
+      // cfquery mints no nodes at all; what it pins is that the process survives.
+      if (!fn && language !== 'r' && language !== 'cfquery') failures.push(`${language}: no function node 'f' (nodes=${result.nodes.map((n) => `${n.kind}:${n.name}`).join(',')})`);
       for (const e of result.errors) {
         if (!/Maximum call stack|parse_error|Parse error/.test(`${e.code} ${e.message}`)) {
           failures.push(`${language}: unexpected error ${e.message}`);
@@ -225,7 +235,12 @@ describe.skipIf(!kernelBuilt || process.env.CODEGRAPH_KERNEL === '0')('kernel de
       expect(kernelRoutes(language), `${language} reaches the kernel`).toBe(true);
       const result = extractFromSource(`ok.${EXT[language]}`, deepParens(language, 200), language);
       expect(result.errors, language).toEqual([]);
-      expect(result.nodes.some((n) => n.name === 'f'), language).toBe(true);
+      if (language === 'cfquery') {
+        // A `<cfquery>` body's `f` is the call it makes.
+        expect(result.unresolvedReferences.some((r) => r.referenceName === 'f'), language).toBe(true);
+      } else {
+        expect(result.nodes.some((n) => n.name === 'f'), language).toBe(true);
+      }
     }
   }, 60_000);
 
